@@ -18,3 +18,6 @@
 #define LONG_MAX     +2147483647
 #define ULONG_MAX     4294967295
 
+#define INT_MIN  LONG_MIN
+#define INT_MAX  LONG_MAX
+#define UINT_MAX ULONG_MAX

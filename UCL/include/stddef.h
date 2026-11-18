@@ -7,4 +7,4 @@
 
 #define NULL nullptr
 
-using size_t = unsigned;
+typedef unsigned size_t;
