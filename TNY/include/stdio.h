@@ -46,6 +46,7 @@ extern int     fputc(int, FILE*);
 extern int     fputs(const char*, FILE*);
 extern int     fprintf(FILE*, const char*, ...);
 extern int     vfprintf(FILE*, const char*, va_list);
+extern int     fscanf(FILE*, const char*, ...);
 
 extern int     puts(const char* s);
 extern int     putchar(int c);
