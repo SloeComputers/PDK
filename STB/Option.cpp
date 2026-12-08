@@ -29,23 +29,22 @@ const char* Option<bool>::getValueDescription() const
 }
 
 template <>
-bool Option<unsigned>::set(const char* arg_)
+bool Option<uint32_t>::set(const char* arg_)
 {
    if(arg_ != nullptr) value = unsigned(strtoul(arg_, nullptr, 0));
    return true;
 }
 
-template <> void Option<unsigned>::showDefault() const
+template <> void Option<uint32_t>::showDefault() const
 {
    printf(" [%u]", value);
 }
 
 template <>
-const char* Option<unsigned>::getValueDescription() const
+const char* Option<uint32_t>::getValueDescription() const
 {
    return "<unsigned>";
 }
-
 
 
 template <>
