@@ -38,42 +38,42 @@ public:
 private:
    // Implement GUI::Canvas
 
-   virtual STB::Colour canvasGetPixel(int32_t x, int32_t y) const override
+   STB::Colour canvasGetPixel(int32_t x, int32_t y) const override
    {
       return frame.getPixel(x, y);
    }
 
-   virtual const PLT::Image* canvasGetImage() const override { return &frame; }
+   const PLT::Image* canvasGetImage() const override { return &frame; }
 
-   virtual void canvasResize(uint32_t width, uint32_t height) override
+   void canvasResize(uint32_t width, uint32_t height) override
    {
       frame.resize(width, height);
    }
 
-   virtual void canvasRefresh(int32_t x1, int32_t y1, int32_t x2, int32_t y2) override
+   void canvasRefresh(int32_t x1, int32_t y1, int32_t x2, int32_t y2) override
    {
       frame.refresh();
    }
 
-   virtual void canvasClear(STB::Colour colour) override
+   void canvasClear(STB::Colour colour) override
    {
       frame.clear(colour);
    }
 
-   virtual void canvasPoint(STB::Colour colour, int32_t x, int32_t y) override
+   void canvasPoint(STB::Colour colour, int32_t x, int32_t y) override
    {
       frame.point(colour, x, y);
    }
 
-   virtual void canvasSpan(STB::Colour colour, int32_t x1, int32_t y, int32_t x2) override
+   void canvasSpan(STB::Colour colour, int32_t x1, int32_t y, int32_t x2) override
    {
       frame.span(colour, x1, y, x2);
    }
 
-   virtual void canvasBlit(const Canvas& source,
-                           int32_t  x,     int32_t  y,
-                           uint32_t w,     uint32_t h,
-                           int32_t  src_x, int32_t  src_y) override
+   void canvasBlit(const Canvas& source,
+                   int32_t  x,     int32_t  y,
+                   uint32_t w,     uint32_t h,
+                   int32_t  src_x, int32_t  src_y) override
    {
       const PLT::Image* image = source.getImage();
 
@@ -85,6 +85,15 @@ private:
       {
          frame.blit(*image, x, y, w, h, src_x, src_y);
       }
+   }
+
+   void canvasLineBlit(uint8_t     pixels,
+                       STB::Colour one,
+                       STB::Colour zero,
+                       unsigned    x,
+                       unsigned    y) override
+   {
+      frame.lineBlit(pixels, one, zero, x, y);
    }
 
    PLT::Frame frame;

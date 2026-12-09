@@ -507,6 +507,16 @@ public:
       canvasBlit(source, x, y, w, h, src_x, src_y);
    }
 
+   //! Blit an 8-bit pixel mask
+   void lineBlit(uint8_t     mask,
+                 STB::Colour one,
+                 STB::Colour zero,
+                 unsigned    x,
+                 unsigned    y)
+   {
+      canvasLineBlit(mask, one, zero, x, y);
+   }
+
    //! Fill the entire canvas
    void clear(STB::Colour colour) { canvasClear(colour); }
 
@@ -631,6 +641,18 @@ protected:
          {
             canvasPoint(source.getPixel(src_x + u, src_y + v), x + u, y + v);
          }
+      }
+   }
+
+   virtual void canvasLineBlit(uint8_t     pixels,
+                               STB::Colour one,
+                               STB::Colour zero,
+                               unsigned    x,
+                               unsigned    y)
+   {
+      for(uint8_t mask = 1 << 7; mask != 0; mask = mask >> 1)
+      {
+         canvasPoint(pixels & mask ? one : zero, x++, y);
       }
    }
 
