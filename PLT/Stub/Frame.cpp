@@ -49,8 +49,4 @@ void Frame::refresh()
 {
 }
 
-void Frame::setGenerator(Generator* generator_)
-{
-}
-
 } // namespace PLT

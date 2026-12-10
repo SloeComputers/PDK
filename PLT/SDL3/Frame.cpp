@@ -10,8 +10,6 @@
 #include <string>
 
 
-static PLT::Frame::Generator* generator{nullptr};
-
 #ifdef PDK_TARGET_Emscripten
 static unsigned high_dpi_scale{1};
 #else
@@ -264,11 +262,6 @@ void Frame::setVisible(bool visible)
 void Frame::refresh()
 {
    pimpl->refresh();
-}
-
-void Frame::setGenerator(Generator* generator_)
-{
-   generator = generator_;
 }
 
 void Frame::internal_transEventXyToPixel(uint16_t& x, uint16_t& y)

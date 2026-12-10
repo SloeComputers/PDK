@@ -15,9 +15,6 @@ target_link_libraries(testEvent PLT)
 add_executable(testFrame testFrame.cpp)
 target_link_libraries(testFrame PLT)
 
-add_executable(testFrameGenerator testFrameGenerator.cpp)
-target_link_libraries(testFrameGenerator GUI)
-
 add_executable(testMidiIn testMidiIn.cpp)
 target_link_libraries(testMidiIn PLT STB)
 
