@@ -50,6 +50,17 @@ private:
       frame.resize(width, height);
    }
 
+   void canvasTitle(const char* title) override
+   {
+      frame.setTitle(title);
+   }
+
+   void canvasScale(unsigned scale_x, unsigned scale_y) override
+   {
+      frame.setFlags(PLT::Frame::SCALE_X(scale_x) |
+                     PLT::Frame::SCALE_Y(scale_y));
+   }
+
    void canvasRefresh(int32_t x1, int32_t y1, int32_t x2, int32_t y2) override
    {
       frame.refresh();

@@ -537,6 +537,16 @@ public:
       canvasResize(size.x, size.y);
    }
 
+   void setTitle(const char* title)
+   {
+      canvasTitle(title);
+   }
+
+   void setScale(unsigned scale_x, unsigned scale_y)
+   {
+      canvasScale(scale_x, scale_y);
+   }
+
    //! Get pointer to underlying frame buffer
    const PLT::Image* getImage() const { return canvasGetImage(); }
 
@@ -602,6 +612,14 @@ protected:
 
    //! Resize the frame buffer
    virtual void canvasResize(uint32_t width, uint32_t height) { assert(!"no implementation"); }
+
+   virtual void canvasTitle(const char* title)
+   {
+   }
+
+   virtual void canvasScale(unsigned scale_x, unsigned scale_y)
+   {
+   }
 
    //! Refresh a rectangular region of the frame buffer
    virtual void canvasRefresh(int32_t x1, int32_t y1, int32_t x2, int32_t y2) {}
