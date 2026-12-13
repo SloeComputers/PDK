@@ -26,6 +26,10 @@ public:
    static unsigned getHeight() { return HEIGHT; }
 
 private:
+   void canvasResize(uint32_t width, uint32_t height) override
+   {
+   }
+
    void canvasClear(STB::Colour colour) override
    {
       for(unsigned y = 0; y < (BORDER * 2 + HEIGHT * SCALE); y++)
@@ -36,6 +40,9 @@ private:
 
    void canvasPoint(STB::Colour colour, int32_t x_, int32_t y_) override
    {
+      if ((x_ >= WIDTH) || (y_ >= HEIGHT))
+         return;
+
       for(unsigned i = 0; i < SCALE; ++i)
       {
          rack->span(colour, ox + BORDER + x_ * SCALE, oy + BORDER + y_ * SCALE + i,
