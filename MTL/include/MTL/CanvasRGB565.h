@@ -25,6 +25,9 @@ public:
 private:
    void canvasPoint(STB::Colour colour, int32_t x_, int32_t y_) override
    {
+      if ((x_ >= getWidth()) || (y_ >= getHeight()))
+         return;
+
       unsigned red = (colour >> 19) &  0b11111;
       unsigned grn = (colour >> 10) & 0b111111;
       unsigned blu = (colour >>  3) &  0b11111;
