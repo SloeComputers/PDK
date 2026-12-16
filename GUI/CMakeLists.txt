@@ -4,7 +4,6 @@
 #-------------------------------------------------------------------------------
 
 add_library(GUI STATIC
-            Bitmap/BitmapStub.cpp
             Font/FontLcd.cpp
             Font/FontLED11.cpp
             Font/FontLED22.cpp
@@ -20,6 +19,8 @@ target_link_libraries(GUI PUBLIC STB PLT)
 
 if(${PDK_NATIVE})
     target_sources(GUI PRIVATE Bitmap/BitmapPNG.cpp)
+else()
+    target_sources(GUI PRIVATE Bitmap/BitmapStub.cpp)
 endif()
 
 if(BUILD_TESTING)
