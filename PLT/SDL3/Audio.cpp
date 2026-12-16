@@ -30,12 +30,6 @@ public:
          SDL_Log("SDL_OpenAudioDevice() failed : %s", SDL_GetError());
    }
 
-   ~Impl()
-   {
-      if (stream != nullptr)
-         SDL_DestroyAudioStream(stream);
-   }
-
    bool isOpen() const { return stream != nullptr; }
 
    void setEnable(bool enable_)
