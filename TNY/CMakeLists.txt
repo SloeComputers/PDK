@@ -4,6 +4,12 @@
 #-------------------------------------------------------------------------------
 
 add_library(TNY STATIC
+            stdio/fopen.cpp
+            stdio/fclose.cpp
+            stdio/fread.cpp
+            stdio/fwrite.cpp
+            stdio/fseek.cpp
+            stdio/ftell.cpp
             stdio/fprintf.cpp
             stdio/feof.cpp
             stdio/fflush.cpp
