@@ -56,6 +56,8 @@ public:
 
    void tx(uint8_t byte_)
    {
+      out.startTx(1);
+      out.write(&byte_, 1);
    }
 
 private:
