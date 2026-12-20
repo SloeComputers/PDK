@@ -19,6 +19,7 @@
 #define HW_DESCR "RPiPico"
 
 #define HW_USB_FILE_DEVICE
+#define HW_USB_DEVICE
 #define HW_LED   MTL::PIN_LED1
 
 //------------------------------------------------------------------------------
@@ -29,6 +30,7 @@
 #define HW_DESCR "badger2040"
 
 #define HW_USB_FILE_DEVICE
+#define HW_USB_DEVICE
 #define HW_LED   MTL::badger2040::PIN_USER_LED
 
 //------------------------------------------------------------------------------
@@ -39,6 +41,7 @@
 #define HW_DESCR "tufty2040"
 
 #define HW_USB_FILE_DEVICE
+#define HW_USB_DEVICE
 #define HW_LED   MTL::tufty2040::PIN_USER_LED
 
 //------------------------------------------------------------------------------
@@ -49,6 +52,7 @@
 #define HW_DESCR "tiny2350"
 
 #define HW_USB_FILE_DEVICE
+#define HW_USB_DEVICE
 #define HW_LED   MTL::PIN_LED1
 
 //------------------------------------------------------------------------------
@@ -93,3 +97,4 @@
 
 #include "HWR/Device/Led.h"
 #include "HWR/Device/UsbFile.h"
+#include "HWR/Device/UsbComms.h"
