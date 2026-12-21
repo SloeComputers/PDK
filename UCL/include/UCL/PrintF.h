@@ -20,7 +20,7 @@ public:
    //! Perform a formatted print
    int vprintf(const char* format, va_list ap);
 
-   //! Return number of characters that wer attempted to be written
+   //! Return number of characters that were attempted to be written
    unsigned size() const { return count; }
 
 protected:

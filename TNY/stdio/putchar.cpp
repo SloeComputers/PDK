@@ -8,8 +8,9 @@
 
 #include "MTL/MTL.h"
 
-int putchar(int ch)
+int putchar(int ch_)
 {
-   MTL_putch(uint8_t(ch));
+   uint8_t ch = ch_;
+   MTL_console_write(&ch, 1);
    return ch;
 }

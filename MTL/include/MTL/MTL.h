@@ -9,6 +9,8 @@
 
 #include <stdint.h>
 
+#include "MTL/Driver.h"
+
 using Handler = void (*)(unsigned);
 
 enum Exception
@@ -45,6 +47,10 @@ bool MTL_getch_empty();
 
 //! Disable console buffering (avoids IRQs)
 void MTL_nobuff();
+
+void    MTL_console_driver(MTL::Driver* driver_);
+int32_t MTL_console_read(uint8_t* buffer, uint32_t n);
+int32_t MTL_console_write(const uint8_t* buffer, uint32_t n);
 
 //! Set alert indication state
 void MTL_alert(bool state_);

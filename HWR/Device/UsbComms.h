@@ -18,7 +18,9 @@ namespace HWR {
 #if defined(HW_USB_DEVICE)
 
 //! USB comms device
-class UsbComms : public MTL::USBDevice
+class UsbComms
+   : public MTL::USBDevice
+   , public MTL::Driver
 {
 public:
    UsbComms(uint16_t    device_id_,
@@ -27,13 +29,28 @@ public:
                        device_id_, PDK_BCD_VERSION, device_name_,
                        PDK_PROJ_COMMIT)
       , comms_if{this}
-   {}
+   {
+      MTL_console_driver(this);
+   }
 
-   bool empty() const { return comms_if.empty(); }
+private:
+   int32_t read(uint8_t* buffer, uint32_t n) override
+   {
+      for(uint32_t i = 0; i < n; ++i)
+      {
+         if (comms_if.empty())
+            return i;
 
-   uint8_t rx() { return comms_if.rx(); }
+         buffer[i] = comms_if.rx();
+      }
+      return n;
+   }
 
-   void tx(uint8_t byte_) { return comms_if.tx(byte_); }
+   int32_t write(const uint8_t* buffer, uint32_t n) override
+   {
+      comms_if.tx(buffer, n);
+      return n;
+   }
 
    MTL::USBCommsInterface comms_if;
 };

@@ -9,7 +9,8 @@
 
 int getchar()
 {
-   uint8_t ch = MTL_getch();
+   uint8_t ch;
+   while(MTL_console_read(&ch, 1) == 0);
    if (ch == '\r')
       ch = '\n';
    return ch;

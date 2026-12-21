@@ -27,10 +27,12 @@ enum class Request : uint8_t
 //! SETUP packet
 struct SetupReq
 {
+   enum Type { STANDARD = 0b00, CLASS = 0b01, VENDOR = 0b10 };
+
    SetupReq() = default;
 
    unsigned isHostToDevice() const { return (type & 0b10000000) == 0; }
-   unsigned getType()        const { return (type >> 5) & 0b11; }
+   Type     getType()        const { return Type((type >> 5) & 0b11); }
    unsigned getRecipient()   const { return type & 0b11111; }
 
    uint8_t  type{};

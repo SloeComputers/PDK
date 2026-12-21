@@ -26,11 +26,19 @@ public:
       d_endp.interval        = 16; // 16 ms polling
    }
 
+private:
    USB::CDC::HeaderFunctionalDescr         d_header{descr_list};
    USB::CDC::CallManagementFunctionalDescr d_call_manage{descr_list};
    USB::CDC::ACMFunctionalDescr            d_acm_func{descr_list};
    USB::CDC::UnionFunctionalDescr          d_union_func{descr_list};
-   USB::EndPointDescr                      d_endp{descr_list, USB::EndPointDescr::IN, USB::EndPointDescr::INTERRUPT};
+   USB::EndPointDescr                      d_endp{descr_list,
+                                                  USB::EndPointDescr::IN,
+                                                  USB::EndPointDescr::INTERRUPT};
+
+   bool handleSetupReqIn(uint8_t req_) override
+   {
+      return false;
+   }
 
    MTL::USBEndPoint in{d_endp};
 };
@@ -54,16 +62,27 @@ public:
       return byte;
    }
 
-   void tx(uint8_t byte_)
+   void tx(const uint8_t* byte_, uint32_t n_)
    {
-      out.startTx(1);
-      out.write(&byte_, 1);
+      if (not is_configured)
+         return;
+
+      while(tx_busy);
+
+      tx_busy = true;
+      tx_zlp  = n_ == 64;
+
+      out.write(byte_, n_);
+      out.startTx(n_);
    }
 
 private:
    void configured() override
    {
       in.startRx(64);
+      tx_busy       = false;
+      tx_zlp        = false;
+      is_configured = true;
    }
 
    void buffRx(uint8_t ep_, const uint8_t* data_, unsigned length_) override
@@ -73,12 +92,20 @@ private:
          fifo.push(data_[i]);
       }
 
-      out.startTx(0);
+      in.startRx(64);
    }
 
    void buffTx(uint8_t ep_) override
    {
-      in.startRx(64);
+      if (tx_zlp)
+      {
+         tx_zlp = false;
+         out.startTx(0);
+      }
+      else
+      {
+         tx_busy = false;
+      }
    }
 
    MTL::Fifo<uint8_t, 10> fifo{};
@@ -90,6 +117,10 @@ private:
    //! Endpoint implementation
    MTL::USBEndPoint in{d_in};
    MTL::USBEndPoint out{d_out};
+
+   volatile bool is_configured{false};
+   volatile bool tx_busy{false};
+   volatile bool tx_zlp{false};
 };
 
 
@@ -107,7 +138,10 @@ public:
 
    uint8_t rx() { return data.rx(); }
 
-   void tx(uint8_t byte_) { data.tx(byte_); }
+   void tx(const uint8_t* byte_, uint32_t n_)
+   {
+      data.tx(byte_, n_);
+   }
 
 private:
    USBCommsCtrlInterface ctrl;
