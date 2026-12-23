@@ -19,7 +19,7 @@ int32_t MTL_console_read(uint8_t* buffer, uint32_t n)
 
    if (driver != nullptr)
    {
-      bytes = driver->read(buffer, n);
+      bytes = driver->read(nullptr, buffer, n);
    }
    else
    {
@@ -57,7 +57,7 @@ int32_t MTL_console_read(uint8_t* buffer, uint32_t n)
 int32_t MTL_console_write(const uint8_t* buffer, uint32_t n)
 {
    if (driver != nullptr)
-      return driver->write(buffer, n);
+      return driver->write(nullptr, buffer, n);
 
    for(uint32_t i = 0; i < n; ++i)
    {

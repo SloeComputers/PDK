@@ -34,7 +34,7 @@ public:
    }
 
 private:
-   int32_t read(uint8_t* buffer, uint32_t n) override
+   int32_t read(MTL::Stream *stream, uint8_t* buffer, uint32_t n) override
    {
       for(uint32_t i = 0; i < n; ++i)
       {
@@ -46,7 +46,7 @@ private:
       return n;
    }
 
-   int32_t write(const uint8_t* buffer, uint32_t n) override
+   int32_t write(MTL::Stream* stream, const uint8_t* buffer, uint32_t n) override
    {
       comms_if.tx(buffer, n);
       return n;

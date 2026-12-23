@@ -17,12 +17,7 @@
 extern "C" {
 #endif
 
-typedef struct
-{
-   int           fd;
-   unsigned long pos;
-
-} FILE;
+struct FILE;
 
 extern FILE* stdin;
 extern FILE* stdout;

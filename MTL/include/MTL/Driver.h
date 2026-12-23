@@ -9,14 +9,34 @@
 
 namespace MTL {
 
+class Driver;
+
+struct Stream
+{
+   static const uint32_t READ  = 1 << 0;
+   static const uint32_t WRITE = 1 << 1;
+
+   bool isOpen()  const { return mode != 0; }
+   bool isRead()  const { return (mode & READ) != 0; }
+   bool isWrite() const { return (mode & WRITE) != 0; }
+   bool isEOF()   const { return pos == size; }
+
+   Driver*  driver{nullptr};
+   intptr_t handle{0};
+   uint32_t mode{0};
+   uint32_t pos{0};
+   uint32_t size{0};
+};
+
 class Driver
 {
 public:
    Driver() = default;
 
-   virtual int32_t read(uint8_t* buffer, uint32_t n) = 0;
-   virtual int32_t write(const uint8_t* buffer, uint32_t n) = 0;
+   virtual Stream* open(Stream*  stream, const char* name, uint32_t mode) { return nullptr; }
+   virtual int32_t read(Stream*  stream, uint8_t* buffer, uint32_t n) = 0;
+   virtual int32_t write(Stream* stream, const uint8_t* buffer, uint32_t n) = 0;
+   virtual void    close(Stream* stream) { stream->mode = 0; }
 };
 
 } // namespace MTL
-

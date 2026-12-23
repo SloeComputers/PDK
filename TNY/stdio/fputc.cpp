@@ -5,13 +5,12 @@
 
 #include <cstdio>
 
+#include "MTL/Driver.h"
+
 int fputc(int ch, FILE* fp)
 {
-   if ((fp == stdout) || (fp == stderr))
-   {
-      putchar(ch);
-      return ch;
-   }
+   MTL::Stream* stream = (MTL::Stream*)fp;
 
-   return -1;
+   return stream->driver->write(stream, (const uint8_t*) &ch, 1) == 1 ? ch
+                                                                      : -1;
 }
