@@ -15,17 +15,43 @@ void MTL_console_driver(MTL::Driver* driver_)
 
 int32_t MTL_console_read(uint8_t* buffer, uint32_t n)
 {
+   int32_t bytes;
+
    if (driver != nullptr)
-      return driver->read(buffer, n);
-
-   for(uint32_t i = 0; i < n; ++i)
    {
-      if (MTL_getch_empty())
-         return i;
-
-      buffer[i] = MTL_getch();
+      bytes = driver->read(buffer, n);
    }
-   return n;
+   else
+   {
+      for(bytes = 0; bytes < n; ++bytes)
+      {
+         if (MTL_getch_empty())
+            break;
+
+         buffer[bytes] = MTL_getch();
+      }
+   }
+
+   for(int32_t i = 0; i < bytes; ++i)
+   {
+      if (/* echo */ true)
+      {
+         MTL_console_write(buffer + i, 1);
+      }
+
+      if (buffer[i] == '\r')
+      {
+         buffer[i] = '\n';
+
+         if (/* echo */ true)
+         {
+            const uint8_t NL = '\n';
+            MTL_console_write(&NL, 1);
+         }
+      }
+   }
+
+   return bytes;
 }
 
 int32_t MTL_console_write(const uint8_t* buffer, uint32_t n)
