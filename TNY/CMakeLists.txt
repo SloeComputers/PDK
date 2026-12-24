@@ -22,6 +22,7 @@ add_library(TNY STATIC
             stdio/putchar.cpp
             stdio/puts.cpp
             stdio/scanf.cpp
+            stdio/empty_arcxx.cpp
             stdlib/abort.cpp
             stdlib/exit.cpp
             stdlib/system.cpp
@@ -33,4 +34,4 @@ add_library(TNY STATIC
 
 target_include_directories(TNY PUBLIC include)
 
-target_link_libraries(TNY PUBLIC MTL)
+target_link_libraries(TNY PUBLIC MTL PRIVATE STB)

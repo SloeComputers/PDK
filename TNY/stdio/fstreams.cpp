@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include "fstreams.h"
+#include "ArCxxFs.h"
 #include "UCL/Driver.h"
 #include "MTL/Console.h"
 
@@ -21,7 +22,8 @@ static UCL::Stream  stream[MAX_STREAMS] =
    {&console, UCL::Stream::WRITE, 2, 0, 0}
 };
 
-static UCL::Driver* fs_driver{nullptr};
+static TNY::ArCxxFs fs_arcxx{};
+static UCL::Driver* fs_driver{&fs_arcxx};
 
 FILE* stdin  = (FILE*) &stream[0];
 FILE* stdout = (FILE*) &stream[1];

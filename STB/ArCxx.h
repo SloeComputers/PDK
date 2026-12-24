@@ -13,7 +13,7 @@ namespace STB {
 class ArCxx
 {
 public:
-   static const uint8_t* find(const char* filename, unsigned& size)
+   static const uint8_t* find(const char* filename, uint32_t& size)
    {
       for(unsigned i = 0; i < num_entries; ++i)
       {
@@ -33,7 +33,7 @@ private:
    {
       const char*    filename;
       const uint8_t* data;
-      unsigned       size;
+      uint32_t       size;
    };
 
    static const unsigned num_entries;
