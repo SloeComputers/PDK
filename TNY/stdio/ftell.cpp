@@ -5,7 +5,14 @@
 
 #include <stdio.h>
 
+#include "UCL/Driver.h"
+
 long ftell(FILE* fp)
 {
-   return 0;
+   UCL::Stream* stream = (UCL::Stream*)fp;
+
+   if ((stream == nullptr) || not stream->isOpen())
+      return -1;
+
+   return stream->pos;
 }

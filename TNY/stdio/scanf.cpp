@@ -10,5 +10,3 @@ int scanf(const char* format, ...)
    // TODO implementation
    return 0;
 }
-
-
