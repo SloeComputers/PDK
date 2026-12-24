@@ -8,10 +8,19 @@
 
 #include "fstreams.h"
 #include "UCL/Driver.h"
+#include "MTL/Console.h"
 
 static const unsigned MAX_STREAMS = 8;
 
-static UCL::Stream  stream[MAX_STREAMS];
+static MTL::Console console{};
+
+static UCL::Stream  stream[MAX_STREAMS] =
+{
+   {&console, UCL::Stream::READ,  0, 0, 0},
+   {&console, UCL::Stream::WRITE, 1, 0, 0},
+   {&console, UCL::Stream::WRITE, 2, 0, 0}
+};
+
 static UCL::Driver* fs_driver{nullptr};
 
 FILE* stdin  = (FILE*) &stream[0];
