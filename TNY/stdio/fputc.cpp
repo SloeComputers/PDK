@@ -11,6 +11,9 @@ int fputc(int ch, FILE* fp)
 {
    MTL::Stream* stream = (MTL::Stream*)fp;
 
-   return stream->driver->write(stream, (const uint8_t*) &ch, 1) == 1 ? ch
-                                                                      : -1;
+   uint8_t ch8 = ch;
+   int32_t bytes = stream->driver->write(stream, &ch8, 1);
+
+   return bytes == 1 ? ch
+                     : EOF;
 }

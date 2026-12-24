@@ -11,7 +11,8 @@
 #include <stdarg.h>
 #include "UCL/stdio.h"
 
-#define  FILENAME_MAX 256
+#define  FILENAME_MAX  256
+#define  EOF           -1
 
 #ifdef __cplusplus
 extern "C" {

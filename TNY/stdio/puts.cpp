@@ -7,12 +7,7 @@
 
 int puts(const char* s)
 {
-   while(*s)
-   {
-      putchar(*s++);
-   }
-
-   putchar('\n');
-
+   fputs(s, stdout);
+   fputc('\n', stdout);
    return 0;
 }

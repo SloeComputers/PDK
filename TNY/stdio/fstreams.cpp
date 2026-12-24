@@ -10,12 +10,12 @@
 
 static const unsigned MAX_STREAMS = 8;
 
-static MTL::Stream  streams[MAX_STREAMS];
+static MTL::Stream  stream[MAX_STREAMS];
 static MTL::Driver* fs_driver{nullptr};
 
-FILE* stdin  = (FILE*) &streams[0];
-FILE* stdout = (FILE*) &streams[1];
-FILE* stderr = (FILE*) &streams[2];
+FILE* stdin  = (FILE*) &stream[0];
+FILE* stdout = (FILE*) &stream[1];
+FILE* stderr = (FILE*) &stream[2];
 
 MTL::Stream* TNY_streamAlloc()
 {
@@ -24,10 +24,10 @@ MTL::Stream* TNY_streamAlloc()
 
    for(unsigned i = 3; i < MAX_STREAMS; ++i)
    {
-      if (not streams[i].isOpen())
+      if (not stream[i].isOpen())
       {
-         streams[i].driver = fs_driver;
-         return &streams[i];
+         stream[i].driver = fs_driver;
+         return &stream[i];
       }
    }
 
@@ -36,9 +36,9 @@ MTL::Stream* TNY_streamAlloc()
 
 void TNY_setConsoleDriver(MTL::Driver* driver_)
 {
-   streams[0].driver = driver_;
-   streams[1].driver = driver_;
-   streams[2].driver = driver_;
+   stream[0].driver = driver_;
+   stream[1].driver = driver_;
+   stream[2].driver = driver_;
 }
 
 void TNY_setFileDriver(MTL::Driver* driver_)

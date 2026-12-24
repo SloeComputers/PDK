@@ -32,25 +32,6 @@ int32_t MTL_console_read(uint8_t* buffer, uint32_t n)
       }
    }
 
-   for(int32_t i = 0; i < bytes; ++i)
-   {
-      if (/* echo */ true)
-      {
-         MTL_console_write(buffer + i, 1);
-      }
-
-      if (buffer[i] == '\r')
-      {
-         buffer[i] = '\n';
-
-         if (/* echo */ true)
-         {
-            const uint8_t NL = '\n';
-            MTL_console_write(&NL, 1);
-         }
-      }
-   }
-
    return bytes;
 }
 

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 //-------------------------------------------------------------------------------
 
+#include <stdint.h>
 #include <stdio.h>
 
 #include "UCL/PrintF.h"
@@ -17,14 +18,30 @@ public:
     {
     }
 
+    ~Buffer()
+    {
+       if (len != 0)
+          fwrite(buffer, len, 1, stream);
+    }
+
 private:
     void putc(char ch) override
     {
-       fputc(ch, stream);
+       if (len == BUFFER_SIZE)
+       {
+           fwrite(buffer, len, 1, stream);
+           len = 0;
+       }
+
+       buffer[len++] = uint8_t(ch);
        ++count;
     }
 
-    FILE* stream;
+    static const unsigned BUFFER_SIZE = 32;
+
+    FILE*    stream;
+    unsigned len{};
+    uint8_t  buffer[BUFFER_SIZE];
 };
 
 } // namespace

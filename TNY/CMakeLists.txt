@@ -11,6 +11,7 @@ add_library(TNY STATIC
             stdio/fseek.cpp
             stdio/ftell.cpp
             stdio/fprintf.cpp
+            stdio/fputs.cpp
             stdio/feof.cpp
             stdio/fflush.cpp
             stdio/fgetc.cpp

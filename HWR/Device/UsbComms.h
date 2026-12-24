@@ -10,6 +10,7 @@
 #if defined(HW_USB_DEVICE)
 
 #include "MTL/USBCommsInterface.h"
+#include "TNY/stdio/fstreams.h"
 
 #endif
 
@@ -31,28 +32,70 @@ public:
       , comms_if{this}
    {
       MTL_console_driver(this);
+      TNY_setConsoleDriver(this);
    }
 
 private:
-   int32_t read(MTL::Stream *stream, uint8_t* buffer, uint32_t n) override
+   int32_t read(MTL::Stream *stream, uint8_t* buffer, uint32_t size) override
    {
-      for(uint32_t i = 0; i < n; ++i)
+      unsigned bytes;
+
+      for(bytes = 0; bytes < size; ++bytes)
       {
          if (comms_if.empty())
-            return i;
+            break;
 
-         buffer[i] = comms_if.rx();
+         buffer[bytes] = comms_if.rx();
       }
-      return n;
+
+      if (bytes == 0)
+         return 0;
+
+      for(unsigned i = 0; i < bytes; ++i)
+      {
+         if (buffer[i] == '\r')
+            buffer[i] = '\n';
+      }
+
+      if (echo)
+      {
+         write(stream, buffer, bytes);
+      }
+
+      return bytes;
    }
 
    int32_t write(MTL::Stream* stream, const uint8_t* buffer, uint32_t n) override
    {
-      comms_if.tx(buffer, n);
+      uint8_t  local[64];
+      unsigned j{0};
+
+      for(unsigned i = 0; i < n; ++i)
+      {
+         if (buffer[i] == '\n')
+         {
+            local[j++] = '\r';
+            if (j == 64)
+            {
+               comms_if.tx(local, 64);
+               j = 0;
+            }
+         }
+
+         local[j++] = buffer[i];
+         if (j == 64)
+         {
+            comms_if.tx(local, 64);
+            j = 0;
+         }
+      }
+
+      comms_if.tx(local, j);
       return n;
    }
 
    MTL::USBCommsInterface comms_if;
+   bool                   echo{true};
 };
 
 #else

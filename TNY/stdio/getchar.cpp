@@ -5,11 +5,7 @@
 
 #include <cstdio>
 
-#include "MTL/MTL.h"
-
 int getchar()
 {
-   uint8_t ch;
-   while(MTL_console_read(&ch, 1) == 0);
-   return ch;
+   return fgetc(stdin);
 }

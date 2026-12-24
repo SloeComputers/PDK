@@ -21,6 +21,15 @@ struct Stream
    bool isWrite() const { return (mode & WRITE) != 0; }
    bool isEOF()   const { return pos == size; }
 
+   void close()
+   {
+      driver = nullptr;
+      handle = 0;
+      mode   = 0;
+      pos    = 0;
+      size   = 0;
+   }
+
    Driver*  driver{nullptr};
    intptr_t handle{0};
    uint32_t mode{0};
