@@ -21,7 +21,7 @@ namespace HWR {
 //! USB comms device
 class UsbComms
    : public MTL::USBDevice
-   , public MTL::Driver
+   , public UCL::Driver
 {
 public:
    UsbComms(uint16_t    device_id_,
@@ -31,12 +31,11 @@ public:
                        PDK_PROJ_COMMIT)
       , comms_if{this}
    {
-      MTL_console_driver(this);
-      TNY_setConsoleDriver(this);
+      TNY_setDriver("tty", this);
    }
 
 private:
-   int32_t read(MTL::Stream *stream, uint8_t* buffer, uint32_t size) override
+   int32_t read(UCL::Stream *stream, uint8_t* buffer, uint32_t size) override
    {
       unsigned bytes;
 
@@ -65,7 +64,7 @@ private:
       return bytes;
    }
 
-   int32_t write(MTL::Stream* stream, const uint8_t* buffer, uint32_t n) override
+   int32_t write(UCL::Stream* stream, const uint8_t* buffer, uint32_t n) override
    {
       uint8_t  local[64];
       unsigned j{0};

@@ -5,11 +5,11 @@
 
 #include <cstdio>
 
-#include "MTL/Driver.h"
+#include "UCL/Driver.h"
 
 int fputc(int ch, FILE* fp)
 {
-   MTL::Stream* stream = (MTL::Stream*)fp;
+   UCL::Stream* stream = (UCL::Stream*)fp;
 
    uint8_t ch8 = ch;
    int32_t bytes = stream->driver->write(stream, &ch8, 1);

@@ -5,8 +5,6 @@
 
 #include <cstdio>
 
-#include "MTL/MTL.h"
-
 int putchar(int ch_)
 {
    return fputc(ch_, stdout);

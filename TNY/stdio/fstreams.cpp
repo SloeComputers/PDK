@@ -4,20 +4,21 @@
 //-------------------------------------------------------------------------------
 
 #include <stdio.h>
+#include <string.h>
 
 #include "fstreams.h"
-#include "MTL/Driver.h"
+#include "UCL/Driver.h"
 
 static const unsigned MAX_STREAMS = 8;
 
-static MTL::Stream  stream[MAX_STREAMS];
-static MTL::Driver* fs_driver{nullptr};
+static UCL::Stream  stream[MAX_STREAMS];
+static UCL::Driver* fs_driver{nullptr};
 
 FILE* stdin  = (FILE*) &stream[0];
 FILE* stdout = (FILE*) &stream[1];
 FILE* stderr = (FILE*) &stream[2];
 
-MTL::Stream* TNY_streamAlloc()
+UCL::Stream* TNY_streamAlloc()
 {
    if (fs_driver == nullptr)
       return nullptr;
@@ -34,14 +35,16 @@ MTL::Stream* TNY_streamAlloc()
    return nullptr;
 }
 
-void TNY_setConsoleDriver(MTL::Driver* driver_)
+void TNY_setDriver(const char* name_, UCL::Driver* driver_)
 {
-   stream[0].driver = driver_;
-   stream[1].driver = driver_;
-   stream[2].driver = driver_;
-}
-
-void TNY_setFileDriver(MTL::Driver* driver_)
-{
-   fs_driver = driver_;
+   if (strcmp(name_, "tty") == 0)
+   {
+      stream[0].driver = driver_;
+      stream[1].driver = driver_;
+      stream[2].driver = driver_;
+   }
+   else if (strcmp(name_, "fsys") == 0)
+   {
+      fs_driver = driver_;
+   }
 }

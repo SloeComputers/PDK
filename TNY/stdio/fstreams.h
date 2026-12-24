@@ -5,8 +5,7 @@
 
 #pragma once
 
-#include "MTL/Driver.h"
+#include "UCL/Driver.h"
 
-MTL::Stream* TNY_streamAlloc();
-void         TNY_setConsoleDriver(MTL::Driver* driver_);
-void         TNY_setFileDriver(MTL::Driver* driver_);
+UCL::Stream* TNY_streamAlloc();
+void         TNY_setDriver(const char* name, UCL::Driver* driver);

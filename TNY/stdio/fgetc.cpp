@@ -5,11 +5,11 @@
 
 #include <cstdio>
 
-#include "MTL/Driver.h"
+#include "UCL/Driver.h"
 
 int fgetc(FILE* fp)
 {
-   MTL::Stream* stream = (MTL::Stream*)fp;
+   UCL::Stream* stream = (UCL::Stream*)fp;
 
    uint8_t ch8;
 

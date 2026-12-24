@@ -5,11 +5,11 @@
 
 #include <stdio.h>
 
-#include "MTL/Driver.h"
+#include "UCL/Driver.h"
 
 int fclose(FILE* fp)
 {
-   MTL::Stream* stream = (MTL::Stream*)fp;
+   UCL::Stream* stream = (UCL::Stream*)fp;
 
    if (not stream->isOpen())
       return EOF;

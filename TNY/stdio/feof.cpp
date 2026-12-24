@@ -5,11 +5,11 @@
 
 #include <stdio.h>
 
-#include "MTL/Driver.h"
+#include "UCL/Driver.h"
 
 int feof(FILE* fp)
 {
-   MTL::Stream* stream = (MTL::Stream*)fp;
+   UCL::Stream* stream = (UCL::Stream*)fp;
 
    return 0;
 }

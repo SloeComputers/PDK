@@ -7,7 +7,6 @@ add_subdirectory(${PDK_TARGET})
 
 target_sources(MTL PRIVATE
                MTL_PS2KeyDecode.cpp
-               MTL_console.cpp
                PALVideo.cpp
                $<TARGET_OBJECTS:TGT_VEC>)
 
