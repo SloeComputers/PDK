@@ -118,7 +118,13 @@ public:
 
     void setTarget(uint8_t address_)
     {
+       if (this->reg->tar == (address_ & 0x7F))
+          return;
+
        this->reg->enable = 0;
+
+       while((this->reg->status & 1) != 0);
+
        this->reg->tar    = address_ & 0x7F;
        this->reg->enable = 1;
     }

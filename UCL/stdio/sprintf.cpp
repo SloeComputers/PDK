@@ -9,7 +9,7 @@
 
 int vsprintf(char* buffer, const char* format, va_list ap)
 {
-   return vsnprintf(buffer, UINT32_MAX, format, ap);
+   return vsnprintf(buffer, /* max size */ 256, format, ap);
 }
 
 int sprintf(char* buffer, const char* format, ...)
