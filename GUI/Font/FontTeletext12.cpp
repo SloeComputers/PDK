@@ -1,30 +1,11 @@
-//------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------
+// Copyright (c) 2017 John D. Haughton
+// SPDX-License-Identifier: MIT
+//-------------------------------------------------------------------------------
+
 // The font data in this file is a derivative of font data reverse engineered
 // from bitmap images published in the data sheet for the Mullard SAA5050
-// "Teletext Character Generator" (dated July 1982). That publicly available
-// document does not contain a copyright notice or any mention of permissions
-// or restrictions that apply to the use of the data. However, according to law
-// that does not necessarily mean that the data is free from restrictions on its
-// use. At the time of publication, the copyright holder for the font data may
-// have been Mullard or may have been the designers of the original teletext
-// system, the British Broadcasting Corporation. If the actual copyright holder
-// becomes apparent and wishes to retrospectively declare reasonable and legal
-// restrictions on the data, then either those restrictions must be obeyed or
-// this data file shouled be deleted.
-//
-// The statements above shall be included in all copies or substantial portions
-// of the data.
-//
-// THE DATA IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-// OUT OF OR IN CONNECTION WITH THE DATA OR THE USE OR OTHER DEALINGS IN THE
-// DATA.
-//------------------------------------------------------------------------------
-
-// Based on the font published in the SAA5050 datasheet.
+// "Teletext Character Generator" (dated July 1982).
 
 #include "GUI/Font/Teletext.h"
 
