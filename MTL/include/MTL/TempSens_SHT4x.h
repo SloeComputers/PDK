@@ -10,16 +10,22 @@
 #include <unistd.h>
 
 #include "MTL/MTL.h"
+#include "MTL/Sensor.h"
 
 namespace MTL {
 
 template <typename I2C>
-class TempSens_SHT4x
+class TempSens_SHT4x : public SensorImpl<2>
 {
 public:
-   TempSens_SHT4x() = default;
+   TempSens_SHT4x()
+      : SensorImpl<2>("SHT4x")
+   {
+      info[0] = Sensor::Info{"Temperature", " 'C", 1};
+      info[1] = Sensor::Info{"Humidity",    "%",   0};
+   }
 
-   void reset()
+   void reset() override
    {
       i2c.setTarget(ADDRESS);
       i2c.write(0x94, /* stop */ true);
@@ -27,8 +33,23 @@ public:
       usleep(10 * 1000);
    }
 
-   //! 
-   bool read(signed& tempx10_, signed& humid_)
+   float getTemperature()
+   {
+      i2c.setTarget(ADDRESS);
+      i2c.write(/* cmd */ 0xFD, /* stop */ false);
+
+      usleep(10 * 1000);
+
+      uint16_t st, srh;
+      bool ok = read16(false, st);
+      ok = ok and read16(true, srh);
+
+      signed tempx10 = -450 + 1750 * st / 0xFFFF;
+
+      return tempx10 * 0.1f;
+   }
+
+   float getHumidity()
    {
       i2c.setTarget(ADDRESS);
       i2c.write(/* cmd */ 0xFD, /* stop */ false);
@@ -39,16 +60,26 @@ public:
       bool ok = read16(false, st);
       ok = ok and read16(true,  srh);
 
-      tempx10_ = -450 + 1750 * st / 0xFFFF;
-      humid_   = -6   + 125 * srh / 0xFFFF;
+      signed humidity = -6   + 125 * srh / 0xFFFF;
 
-           if (humid_ < 0)   humid_ = 0;
-      else if (humid_ > 100) humid_ = 100;
+           if (humidity < 0)   humidity = 0;
+      else if (humidity > 100) humidity = 100;
 
-      return ok;
+      return float(humidity);
    }
 
 private:
+   float getValue(unsigned index_) override
+   {
+      switch(index_)
+      {
+      case 0: return getTemperature();
+      case 1: return getHumidity();
+      }
+
+      return 0.0f;
+   }
+
    bool read16(bool stop_, uint16_t& data_)
    {
       i2c.setTarget(ADDRESS);
