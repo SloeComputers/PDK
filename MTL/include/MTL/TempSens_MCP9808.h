@@ -10,19 +10,22 @@
 #include <unistd.h>
 
 #include "MTL/MTL.h"
+#include "MTL/Sensor.h"
 
 namespace MTL {
 
 template <typename I2C>
-class TempSens_MCP9808
+class TempSens_MCP9808 : public MTL::SensorImpl<1>
 {
 public:
    TempSens_MCP9808(uint8_t addr_ = 0b000)
+      : SensorImpl<1>("MPC9808")
+      , addr(addr_)
    {
-      i2c.setTarget(0x18 | addr_);
+      info[0] = Sensor::Info{"Temperature", " 'C", 1};
    }
 
-   void start()
+   void reset() override
    {
       write16(REG_CONFIG, 0x0000);
 
@@ -30,13 +33,29 @@ public:
       usleep(250 * 1000);
 
       // Seem to need another cycle for this to work !
-      (void) read();
+      (void)read();
       usleep(250 * 1000);
    }
 
-   void stop()
+   void stop() override
    {
       write16(REG_CONFIG, 0x0100);
+   }
+
+   float getTemperature()
+   {
+      return read() / 256.0f;
+   }
+
+private:
+   float getValue(unsigned index_)
+   {
+      switch(index_)
+      {
+      case 0: return getTemperature();
+      }
+
+      return 0.0f;
    }
 
    //! Return temperature deg C * 256
@@ -48,9 +67,9 @@ public:
       return signed(value_fp7) << 1;
    }
 
-private:
    void write16(uint8_t reg, uint16_t value)
    {
+      i2c.setTarget(0x18 | addr);
       i2c.write(reg,        /* stop */ false);
       i2c.write(value >> 8, /* stop */ false);
       i2c.write(value,      /* stop */ true);
@@ -58,6 +77,7 @@ private:
 
    uint16_t read16(uint8_t reg)
    {
+      i2c.setTarget(0x18 | addr);
       i2c.write(reg, /* stop */ false);
 
       uint8_t msb = i2c.read(/* stop */ false);
@@ -69,7 +89,8 @@ private:
    static const uint8_t REG_CONFIG   = 0x01;
    static const uint8_t REG_TEMP_AMB = 0x05;
 
-   I2C i2c{};
+   uint8_t addr;
+   I2C     i2c{};
 };
 
-}
+} // namespace MTL

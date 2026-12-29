@@ -45,11 +45,8 @@ public:
    //! Decimal places for quantity for the given index
    unsigned getPlaces(unsigned index_) const { return infop[index_].places; }
 
-   //! Reset the sensor hardware
+   //! Reset and enable the sensor hardware
    virtual void reset() {}
-
-   //! Enable the sensor
-   virtual void start() {}
 
    //! Disable the sensor
    virtual void stop() {}
