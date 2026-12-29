@@ -109,13 +109,20 @@ static void write_flt(PrintF* buffer,
    }
 }    
 
-static void write_str(PrintF* buffer, const char* value, int width)
+static void write_str(PrintF* buffer, const char* value, int width, char pad)
 {
-   for(unsigned i = 0; (i < width) || (width == 0); ++i)
+   unsigned i;
+
+   for(i = 0; (i < width) || (width == 0); ++i)
    {
       char ch = *value++;
       if (ch == '\0') break;
       buffer->putc(ch);
+   }
+
+   while(i++ < width)
+   {
+      buffer->putc(pad);
    }
 }
 
@@ -228,11 +235,11 @@ int PrintF::vprintf(const char* format, va_list ap)
             break;
 
          case 's':
-            write_str(this, va_arg(ap, const char*), width);
+            write_str(this, va_arg(ap, const char*), width, pad);
             break;
 
          case 'p':
-            write_str(this, "0x", /* width */ 0);
+            write_str(this, "0x", /* width */ 0, pad);
             write_int(this, uintptr_t(va_arg(ap, void*)), 16, sizeof(uintptr_t) * 2, '0');
             break;
 
