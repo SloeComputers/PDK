@@ -10,9 +10,9 @@ class TempSens
 public:
    TempSens() = default;
 
-   void start() {}
+   void reset() {}
 
-   signed read()
+   float getTemperature()
    {
       if (up)
       {
@@ -35,9 +35,9 @@ public:
    }
 
 private:
-   signed max{(21 << 8) + 0x40};
-   signed min{( 9 << 8) + 0x80};
-   signed rate{1};
-   bool   up{false};
-   signed value{15 << 8};
+   float max{21.0};
+   float min{9.0};
+   float rate{0.01};
+   bool  up{false};
+   float value{15.0};
 };
